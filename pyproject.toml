@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bolt"
+version = "0.1.0"
+description = "Deterministic Windows assistant runtime with optional AI reasoning"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+windows = [
+    "pywin32>=306; platform_system=='Windows'",
+    "psutil>=5.9",
+    # Voice: Windows built-in speech recognizer bridge (~600 KB, offline)
+    "winrt-runtime>=3.0; platform_system=='Windows'",
+    "winrt-Windows.Foundation>=3.0; platform_system=='Windows'",
+    "winrt-Windows.Globalization>=3.0; platform_system=='Windows'",
+    "winrt-Windows.Media.SpeechRecognition>=3.0; platform_system=='Windows'",
+]
+# Phi-4 Mini / local LLM later (not required for MVP runtime)
+llm = [
+    "httpx>=0.27",
+]
+# Voice is included in [windows] — kept as an alias for older setup scripts/docs
+voice = [
+    "winrt-runtime>=3.0; platform_system=='Windows'",
+    "winrt-Windows.Foundation>=3.0; platform_system=='Windows'",
+    "winrt-Windows.Globalization>=3.0; platform_system=='Windows'",
+    "winrt-Windows.Media.SpeechRecognition>=3.0; platform_system=='Windows'",
+]
+
+[project.scripts]
+bolt = "bolt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy to %LOCALAPPDATA%\\Bolt\\apps.json  OR  bolt-apps.json next to setup.ps1. Only needed for apps in unusual folders. Keys are lowercase names you say after 'open'.",
+  "opera": "C:\\Software Files\\OperaGX\\opera.exe",
+  "operagx": "C:\\Software Files\\OperaGX\\opera.exe",
+  "chrome": "D:\\Apps\\Chrome\\Application\\chrome.exe",
+  "code": "D:\\Tools\\VSCode\\Code.exe"
+}
